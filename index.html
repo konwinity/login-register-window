@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portal · Sign In</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+        :root {
+            --ink:    #0f0e0d;
+            --paper:  #f7f4ef;
+            --card:   #ffffff;
+            --accent: #c8502a;
+            --accent2:#e8a87c;
+            --muted:  #8a8070;
+            --border: #e0dbd2;
+            --green:  #2d7a4f;
+            --radius: 12px;
+            --shadow: 0 4px 24px rgba(15,14,13,.08), 0 1px 4px rgba(15,14,13,.06);
+        }
+
+        body {
+            min-height: 100vh;
+            background: var(--paper);
+            background-image:
+                radial-gradient(ellipse 80% 50% at 20% 10%, rgba(200,80,42,.06) 0%, transparent 60%),
+                radial-gradient(ellipse 60% 60% at 80% 90%, rgba(232,168,124,.08) 0%, transparent 55%);
+            font-family: 'DM Sans', sans-serif;
+            color: var(--ink);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 24px 16px;
+        }
+
+        .wrap { width: 100%; max-width: 420px; }
+
+        /* logo */
+        .logo { text-align: center; margin-bottom: 32px; }
+        .logo-mark {
+            display: inline-flex; align-items: center; justify-content: center;
+            width: 52px; height: 52px;
+            background: var(--ink); border-radius: 14px; margin-bottom: 10px;
+        }
+        .logo-mark svg { fill: var(--paper); }
+        .logo h1 { font-family: 'DM Serif Display', serif; font-size: 1.6rem; letter-spacing: -.02em; }
+        .logo p  { font-size: .82rem; color: var(--muted); margin-top: 3px; font-weight: 300; }
+
+        /* flash */
+        .flash {
+            padding: 12px 16px; border-radius: var(--radius);
+            font-size: .875rem; font-weight: 500; margin-bottom: 20px;
+            border-left: 4px solid; animation: slideIn .35s ease;
+        }
+        .flash.success { background:#edf7f1; color:var(--green); border-color:var(--green); }
+        .flash.error   { background:#fdf2ee; color:var(--accent); border-color:var(--accent); }
+        .flash.hidden  { display: none; }
+        @keyframes slideIn { from { opacity:0; transform:translateY(-8px); } to { opacity:1; transform:translateY(0); } }
+
+        /* card */
+        .card { background: var(--card); border-radius: 18px; box-shadow: var(--shadow); border: 1px solid var(--border); overflow: hidden; }
+
+        /* tabs */
+        .tabs { display: grid; grid-template-columns: 1fr 1fr; border-bottom: 1px solid var(--border); }
+        .tab-btn {
+            padding: 14px; background: none; border: none;
+            font-family: inherit; font-size: .875rem; font-weight: 500;
+            color: var(--muted); cursor: pointer; transition: color .2s, background .2s; letter-spacing: .02em;
+        }
+        .tab-btn:first-child { border-right: 1px solid var(--border); }
+        .tab-btn.active { color: var(--ink); background: var(--paper); }
+        .tab-btn:hover:not(.active) { background: #faf9f7; }
+
+        /* panels */
+        .panel { display: none; padding: 28px; }
+        .panel.active { display: block; }
+        .panel-title { font-family: 'DM Serif Display', serif; font-size: 1.35rem; margin-bottom: 22px; letter-spacing: -.01em; }
+
+        /* fields */
+        .field { margin-bottom: 16px; }
+        .field label { display:block; font-size:.78rem; font-weight:500; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); margin-bottom:6px; }
+        .field input {
+            width: 100%; padding: 10px 14px; border: 1.5px solid var(--border);
+            border-radius: 8px; font-family: inherit; font-size: .9rem; color: var(--ink);
+            background: var(--paper); transition: border-color .2s, box-shadow .2s; outline: none;
+        }
+        .field input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(200,80,42,.1); background: #fff; }
+        .field input::placeholder { color: #c4bfb7; }
+        .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+
+        /* buttons */
+        .btn { display:block; width:100%; padding:12px; border:none; border-radius:8px; font-family:inherit; font-size:.9rem; font-weight:500; cursor:pointer; transition:opacity .2s, transform .1s; margin-top:4px; }
+        .btn:active { transform: scale(.98); }
+        .btn:disabled { opacity: .5; cursor: not-allowed; }
+        .btn-primary  { background: var(--ink); color: var(--paper); }
+        .btn-primary:hover:not(:disabled) { opacity: .85; }
+        .btn-register { background: var(--accent); color: #fff; }
+        .btn-register:hover:not(:disabled) { opacity: .88; }
+        .btn-danger   { background: #fdf2ee; color: var(--accent); border: 1.5px solid var(--accent); }
+        .btn-danger:hover { background: var(--accent); color: #fff; }
+
+        /* profile */
+        .profile-header { background: var(--ink); padding: 28px; text-align: center; }
+        .avatar {
+            width:64px; height:64px; background:var(--accent); border-radius:50%;
+            display:flex; align-items:center; justify-content:center;
+            margin:0 auto 12px; font-family:'DM Serif Display',serif; font-size:1.5rem; color:#fff;
+        }
+        .profile-name  { font-family:'DM Serif Display',serif; font-size:1.3rem; color:var(--paper); letter-spacing:-.01em; }
+        .profile-login { font-size:.8rem; color:var(--accent2); margin-top:3px; }
+        .profile-body  { padding: 24px; }
+        .info-grid { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:20px; }
+        .info-cell { background:var(--paper); border-radius:10px; padding:12px 14px; border:1px solid var(--border); }
+        .info-cell .label { font-size:.72rem; font-weight:500; text-transform:uppercase; letter-spacing:.06em; color:var(--muted); margin-bottom:4px; }
+        .info-cell .value { font-size:.95rem; font-weight:500; color:var(--ink); }
+
+        .note { text-align:center; font-size:.75rem; color:var(--muted); margin-top:18px; }
+
+        /* screens */
+        #screen-auth    { display: block; }
+        #screen-profile { display: none; }
+    </style>
+</head>
+<body>
+
+<div class="wrap">
+
+    <div class="logo">
+        <div class="logo-mark">
+            <svg width="26" height="26" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 14.5v-9l6 4.5-6 4.5z"/></svg>
+        </div>
+        <h1>Portal</h1>
+        
+    </div>
+
+    <div id="flash" class="flash hidden"></div>
+
+    <!-- AUTH SCREEN -->
+    <div id="screen-auth">
+        <div class="card">
+            <div class="tabs">
+                <button class="tab-btn active" onclick="switchTab('login', this)">Sign In</button>
+                <button class="tab-btn" onclick="switchTab('register', this)">Register</button>
+            </div>
+
+            <!-- Login -->
+            <div class="panel active" id="panel-login">
+                <p class="panel-title">Welcome back</p>
+                <div class="field">
+                    <label>Username</label>
+                    <input type="text" id="login-username" placeholder="your username" autocomplete="username">
+                </div>
+                <div class="field">
+                    <label>Password</label>
+                    <input type="password" id="login-password" placeholder="••••••••" autocomplete="current-password">
+                </div>
+                <button class="btn btn-primary" id="btn-login" onclick="doLogin()">Sign In</button>
+            </div>
+
+            <!-- Register -->
+            <div class="panel" id="panel-register">
+                <p class="panel-title">Create an account</p>
+                <div class="row-2">
+                    <div class="field"><label>First Name</label><input type="text" id="reg-firstName" placeholder="John"></div>
+                    <div class="field"><label>Last Name</label><input type="text" id="reg-lastName" placeholder="Smith"></div>
+                </div>
+                <div class="row-2">
+                    <div class="field"><label>Username</label><input type="text" id="reg-login" placeholder="j.smith"></div>
+                    <div class="field"><label>Age</label><input type="number" id="reg-age" placeholder="25" min="1" max="150"></div>
+                </div>
+                <div class="field">
+                    <label>Password</label>
+                    <input type="password" id="reg-password" placeholder="at least 3 characters">
+                </div>
+                <button class="btn btn-register" id="btn-register" onclick="doRegister()">Create Account</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- PROFILE SCREEN -->
+    <div id="screen-profile">
+        <div class="card">
+            <div class="profile-header">
+                <div class="avatar" id="prof-avatar">?</div>
+                <div class="profile-name"  id="prof-name">—</div>
+                <div class="profile-login" id="prof-login">—</div>
+            </div>
+            <div class="profile-body">
+                <div class="info-grid">
+                    <div class="info-cell"><div class="label">First Name</div><div class="value" id="prof-firstName">—</div></div>
+                    <div class="info-cell"><div class="label">Last Name</div><div class="value" id="prof-lastName">—</div></div>
+                    <div class="info-cell"><div class="label">Age</div><div class="value" id="prof-age">—</div></div>
+                    <div class="info-cell"><div class="label">Username</div><div class="value" id="prof-login2">—</div></div>
+                </div>
+                <button class="btn btn-danger" onclick="doLogout()">Sign Out</button>
+            </div>
+        </div>
+    </div>
+
+    <p class="note">Data stored in PHP session · Passwords hashed with bcrypt</p>
+</div>
+
+<script>
+    const API = 'api.php';
+
+    // ── UI helpers ────────────────────────────────────────────────────────────
+
+    function showFlash(msg, type = 'success') {
+        const el = document.getElementById('flash');
+        el.textContent = msg;
+        el.className = `flash ${type}`;
+        clearTimeout(el._t);
+        el._t = setTimeout(() => el.classList.add('hidden'), 4000);
+    }
+
+    function setLoading(btnId, loading) {
+        const btn = document.getElementById(btnId);
+        btn.disabled = loading;
+        btn.textContent = loading ? 'Please wait…' : btn.dataset.label;
+    }
+
+    function switchTab(tab, btn) {
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+        btn.classList.add('active');
+        document.getElementById('panel-' + tab).classList.add('active');
+    }
+
+    function showProfile(user) {
+        document.getElementById('screen-auth').style.display    = 'none';
+        document.getElementById('screen-profile').style.display = 'block';
+        document.getElementById('prof-avatar').textContent    = user.firstName[0].toUpperCase();
+        document.getElementById('prof-name').textContent      = user.firstName + ' ' + user.lastName;
+        document.getElementById('prof-login').textContent     = '@' + user.login;
+        document.getElementById('prof-firstName').textContent = user.firstName;
+        document.getElementById('prof-lastName').textContent  = user.lastName;
+        document.getElementById('prof-age').textContent       = user.age + ' years old';
+        document.getElementById('prof-login2').textContent    = user.login;
+    }
+
+    function showAuth() {
+        document.getElementById('screen-auth').style.display    = 'block';
+        document.getElementById('screen-profile').style.display = 'none';
+    }
+
+    // ── API calls ─────────────────────────────────────────────────────────────
+
+    async function api(body) {
+        const res = await fetch(API, { method: 'POST', headers: {'Content-Type':'application/json'}, body: JSON.stringify(body) });
+        return res.json();
+    }
+
+    async function doLogin() {
+        setLoading('btn-login', true);
+        const data = await api({
+            action:   'login',
+            login:    document.getElementById('login-username').value,
+            password: document.getElementById('login-password').value,
+        });
+        setLoading('btn-login', false);
+        if (data.ok) { showProfile(data.user); showFlash(data.message); }
+        else showFlash(data.message, 'error');
+    }
+
+    async function doRegister() {
+        setLoading('btn-register', true);
+        const data = await api({
+            action:     'register',
+            firstName:  document.getElementById('reg-firstName').value,
+            lastName:   document.getElementById('reg-lastName').value,
+            login:      document.getElementById('reg-login').value,
+            age:        parseInt(document.getElementById('reg-age').value),
+            password:   document.getElementById('reg-password').value,
+        });
+        setLoading('btn-register', false);
+        if (data.ok) {
+            showFlash(data.message);
+            // Switch to login tab after successful registration
+            document.querySelectorAll('.tab-btn')[0].click();
+        } else {
+            showFlash(data.message, 'error');
+        }
+    }
+
+    async function doLogout() {
+        const data = await api({ action: 'logout' });
+        if (data.ok) { showAuth(); showFlash(data.message); }
+    }
+
+    // ── Init: check session on page load ──────────────────────────────────────
+
+    (async () => {
+        const res  = await fetch(API);
+        const data = await res.json();
+        if (data.ok && data.user) showProfile(data.user);
+    })();
+
+    // Save button labels for loading state
+    document.querySelectorAll('.btn[id]').forEach(b => b.dataset.label = b.textContent);
+</script>
+
+</body>
+</html>
